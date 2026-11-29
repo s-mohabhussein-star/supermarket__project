@@ -10,9 +10,8 @@ using namespace std;
 
 int main()
 {
-	cout << "HELLO";
-	//hjg
+	
 }
 
 
-// testing 
+
