@@ -10,8 +10,14 @@ private:
 	string CheckinTS; //dummy timestamp for now
 	ShoppingCart cart;
 	int TotalQTY;
+	int priority; //for priority later
 public:
-	Customer(Type type, const string& ts, ShoppingCart& cart) : CustomerType(type), CheckinTS(ts), cart(cart), TotalQTY(cart.TotalQuantity()) {}
+	Customer(Type type, const string& ts, ShoppingCart& cart);
+	~Customer();
+
+	Type GetCustomerType() const;
+	string GetCustCheckIn() const;
+
 
 
 

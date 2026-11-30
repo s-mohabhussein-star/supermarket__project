@@ -3,85 +3,32 @@
 #include "Product.h"
 using namespace std;
 
-// Product class implementation
-Product::Product() {
-	ID = 0;
-	Name = "";
-	Category = "";
-	Price = 0;
-	stock = 0;
-}
 
-Product::Product(int id, string name, string category, int price, int stock) {
-	ID = id; //checking for duplication will be implemented later
-	Name = name;
-	Category = category;
-	if (price < 0) {
-		Price = 0;
-	}
-	else {
-		Price = price;
-	}
-	if (stock < 0) {
-		Stock = 0;
-	}
-	else {
-		Stock = stock;
-	}
-}
-int Product::getID(){
-	return ID;
-}
+class ProductManager {
+private:
+	DynamicArray<Product*> ProductCatalogue;
+	int NextProductID;
+public:
+	ProductManager();
+	~ProductManager();
 
-string Product::getName() {
-	return Name;
-}
+	//operations
+	//creation and searching
+	Product* CreateProduct(const string& name, const string& category, int price, int stock);
+	Product* GetProductByID(int id) const;
+	Product* GetProductByName(const string& name) const;
 
-string Product::getCategory() {
-	return Category;
-}
+	//Updating
+	void UpdateProduct(int id, const string& name, const string& category, int price, int stock);
+	void UpdateIventory(int id, int quantity); //exclusive to updating stock after specifying product by ID
 
-int Product::getPrice() {
-	return Price;
-}
+	//Retrieving
+	int GetTotalNoProducts();
+	Product* GetProduct(int index) const;
 
-int Product::getStock() {
-	return Stock;
-}
+	//Display
+	void DisplayProductCatalogue() const;
+	void DisplayProductByCategory(const string& category) const;
+	void DisplayLowStock(int Threshold) const;
 
-void Product::setID(int id) {
-	ID = id;
-}
-
-void Product::setName(string name) {
-	Name = name;
-}
-
-void Product::setCategory(string category) {
-	Category = category;
-}
-
-void Product::setPrice(int price) {
-	if (price < 0) {
-		return;
-	}
-	else {
-		Price = price;
-	}
-}
-
-void Product::setStock(int stock) {
-	if (stock < 0) {
-		return;
-	}
-	else {
-		Stock = stock;
-	}
-}
-Product ::~Product() {
-	ID = 0;
-	Name = "";
-	Category = "";
-	Price = 0;
-	Stock = 0;
-}
+};
