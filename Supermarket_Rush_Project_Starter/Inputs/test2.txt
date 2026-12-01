@@ -1,0 +1,36 @@
+4 1 3 1 3
+E 1 5 3
+E 6 5 3
+S 1 3 4
+S 2 10 2
+10
+6
+201 Water Drinks 8 50
+202 Chips Snacks 12 25
+203 Cola Drinks 15 20
+204 Cereal Grocery 40 10
+205 Yogurt Dairy 9 6
+206 Soap Household 20 12
+22
+Z 1
+C E 2 1 2 201 3 202 1
+C E 2 2 1 203 2
+C E 3 3 3 201 1 204 2 205 1
+C R 3 4 2 202 4 206 1
+A 4 201 Lemonade Drinks 18 10
+A 4 207 Butter Dairy -5 10
+A 5 208 Cheese Dairy 35 15
+C E 5 5 1 208 2
+C R 6 6 2 205 3 209 2
+D 7 205
+C E 7 7 2 205 2 203 1
+F 8 205
+G 8 Cola
+M 9 206 22 -3
+M 9 204 45 8
+C E 10 8 4 201 2 202 2 203 2 208 1
+C R 10 9 1 206 2
+O 11 S D
+Z 20
+Z 21
+F 22 208
