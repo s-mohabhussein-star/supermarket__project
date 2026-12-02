@@ -33,9 +33,10 @@ public:
 	bool decreaseStock(int amount);
 };
 
-
-//inline is used as they are in a header that can be included from several places. (similar to pargma once, but for functions)
-
+// ---------------------------------------------------------------------
+// Bodies. Marked inline because they are in a header that can be
+// included from several places.
+// ---------------------------------------------------------------------
 
 inline Product::Product() : ID(0), Name(""), Category(""), Price(0), Stock(0) {}
 
@@ -73,5 +74,6 @@ inline void Product::increaseStock(int amount) {
 inline bool Product::decreaseStock(int amount) {
 	if (amount < 0 || amount > Stock) return false; // stock can never go negative
 	Stock -= amount;
-	return true;
+	return true; 
+
 }

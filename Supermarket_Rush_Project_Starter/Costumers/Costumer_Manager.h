@@ -6,6 +6,23 @@ using namespace std;
 #include "../DataStructures/Priority Queue.h"
 #include "../DataStructures/LinkedList.h"
 
+// =====================================================================
+// CustomerManager -- owns every customer and the customer-wide lists
+// =====================================================================
+// allCustomers (DynamicArray<Customer*>):
+//   Owns every customer, so each one is deleted exactly once at the end.
+//   Leave/Urgent events find a customer by ID. IDs are sequence numbers,
+//   so the customer with ID k is usually at index k-1: O(1) lookup.
+// expressQueue (PriorityQueue<Customer*>):
+//   All waiting Express customers, shared by every counter. The next one to
+//   serve is always at the front: O(1).
+// doneList (LinkedList<Customer*>):
+//   Finished customers, kept sorted by FT, then items, then ID, which is
+//   exactly the output file order. They are not deleted until the output
+//   file is written (Undo can still mark them UNDONE).
+// In-service customers are NOT a separate list: each busy counter points
+// to its current customer.
+
 class CustomerManager {
 private:
 	DynamicArray<Customer*> allCustomers;
@@ -63,4 +80,8 @@ public:
 	int GetLeftCount() const { return leftCount; }
 	int GetUnservedCount() const { return unservedCount; }
 	int GetRejectedUnits() const { return rejectedUnits; }
+
+	// Checkpoint 2:
+	//   int ComputePriority(const Customer* c) const;  // the Express priority equation
+	//   void AddToDone(Customer* c);                    // insertSorted by FT, items, ID
 };

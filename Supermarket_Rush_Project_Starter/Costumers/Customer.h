@@ -3,7 +3,12 @@
 using namespace std;
 #include "Shopping_Cart .h"
 
-
+// =====================================================================
+// Customer
+// =====================================================================
+// Allocated ONCE when its check-in event runs. After that only the
+// pointer moves: counter queue / Express queue -> counter (in service)
+// -> done list. It is deleted only at the end of the program.
 
 class Customer {
 public:

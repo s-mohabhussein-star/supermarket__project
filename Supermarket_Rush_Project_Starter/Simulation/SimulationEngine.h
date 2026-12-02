@@ -11,17 +11,7 @@ using namespace std;
 #include "../Transactions/Transaction_Manager.h"
 #include "../File Handling/FileManager.h"
 
-// =====================================================================
-// SimulationEngine -- owns every manager and runs the simulation
-// =====================================================================
-// Each part of the program lives in its own module:
-//   FileManager        reads the input file
-//   CounterManager     counters and their queues
-//   CustomerManager    customers, Express queue, done list
-//   ProductManager     product catalogue
-//   EventManager       events not executed yet
-//   TransactionManager transaction history (Undo)
-// The engine connects them. No global variables: everything is a member.
+
 
 class SimulationEngine {
 private:
@@ -64,7 +54,5 @@ public:
 
 	int GetCurrentTime() const { return currentTime; }
 
-	// Checkpoint 2:
-	//   void Run(bool interactive);   // the main time-step loop
-	//   void WriteOutputFile(const string& fileName);
+	
 };

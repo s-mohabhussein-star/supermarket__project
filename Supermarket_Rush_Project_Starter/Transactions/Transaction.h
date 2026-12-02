@@ -1,9 +1,7 @@
 #pragma once
 #include "../DataStructures/DynamicArray.h"
 
-// =====================================================================
-// Transaction -- created when a customer finishes with >= 1 accepted item
-// =====================================================================
+
 
 // One accepted cart line, with the price used at service start.
 struct TransactionLine {
