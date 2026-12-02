@@ -2,13 +2,7 @@
 #include "Transaction.h"
 #include "../DataStructures/Stack.h"
 
-// =====================================================================
-// TransactionManager -- the transaction history
-// =====================================================================
-// History (LinkedStack<Transaction*>): Undo always cancels the most
-// recently created transaction, and repeated Undos go backwards one by one.
-// That is Last-In-First-Out -> a stack. push and pop are O(1).
-// An undone transaction is deleted; its customer keeps an UNDONE flag.
+
 
 class TransactionManager {
 private:

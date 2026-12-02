@@ -2,11 +2,6 @@
 #include <string>
 using namespace std;
 
-// =====================================================================
-// Product -- one product of the catalogue
-// =====================================================================
-// Each product is allocated ONCE (with new). Every list that needs it
-// (catalogue, sort report, cart lines) stores a Product* to it.
 
 class Product
 {
@@ -37,10 +32,6 @@ public:
 	bool decreaseStock(int amount); // false (and no change) if not enough stock
 };
 
-// ---------------------------------------------------------------------
-// Bodies. Marked inline because they are in a header that can be
-// included from several places.
-// ---------------------------------------------------------------------
 
 inline Product::Product() : ID(0), Name(""), Category(""), Price(0), Stock(0) {}
 
@@ -78,5 +69,6 @@ inline void Product::increaseStock(int amount) {
 inline bool Product::decreaseStock(int amount) {
 	if (amount < 0 || amount > Stock) return false; // stock can never go negative
 	Stock -= amount;
-	return true;
+	return true; 
+
 }

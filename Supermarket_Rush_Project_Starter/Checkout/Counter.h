@@ -4,13 +4,7 @@ using namespace std;
 #include "../Costumers/Customer.h"
 #include "../DataStructures/Queue.h"
 
-// =====================================================================
-// Counter -- one checkout counter and its own Regular queue
-// =====================================================================
-// CustomerQueue (LinkedQueue<Customer*>): Regular customers are served
-// first-in-first-out, so a queue fits. enqueue/dequeue are O(1). Leave
-// and escalation remove from the middle in O(n), which is rare compared
-// with joining and being served.
+
 
 class Counter {
 public:
@@ -18,12 +12,12 @@ public:
 	enum State { NotOpen, Free, Busy, OnBreak };
 
 private:
-	// ---- From the input file ----
-	int Number;               // counter number in file order (1, 2, 3, ...)
+	
+	int Number;               
 	Type CounterType;
-	int OpenTime;             // OT
-	int BreakAfter;           // BA: break after serving this many customers
-	int BreakDuration;        // BD
+	int OpenTime;            
+	int BreakAfter;           
+	int BreakDuration;        
 
 	// ---- State during the simulation ----
 	State CurrentState;
@@ -42,8 +36,7 @@ public:
 		  CurrentState(NotOpen), currentCustomer(nullptr), busyUntil(0),
 		  breakEndTime(0), servedSinceBreak(0), customersServed(0) {}
 
-	// The queue only holds pointers; customers are owned (and deleted)
-	// by CustomerManager, so nothing to delete here.
+	
 	~Counter() {}
 
 	Counter(const Counter&) = delete;

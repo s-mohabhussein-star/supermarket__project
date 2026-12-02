@@ -1,12 +1,5 @@
 #pragma once
 
-// =====================================================================
-// CartItem -- one line of a customer's cart: (product ID, quantity)
-// =====================================================================
-// It stores the product ID, not a Product*. A product can be removed
-// from the catalogue while the customer is still waiting; that line must
-// then be rejected. Looking the ID up when service starts handles this
-// safely, while a stored pointer would point to deleted memory.
 
 class CartItem {
 private:
