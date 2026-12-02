@@ -2,11 +2,7 @@
 #include <string>
 using namespace std;
 
-// =====================================================================
-// Product -- one product of the catalogue
-// =====================================================================
-// Each product is allocated ONCE (with new). Every list that needs it
-// (catalogue, sort report, cart lines) stores a Product* to it.
+
 
 class Product
 {
@@ -34,13 +30,12 @@ public:
 	void setStock(int stock);
 
 	void increaseStock(int amount);
-	bool decreaseStock(int amount); // false (and no change) if not enough stock
+	bool decreaseStock(int amount);
 };
 
-// ---------------------------------------------------------------------
-// Bodies. Marked inline because they are in a header that can be
-// included from several places.
-// ---------------------------------------------------------------------
+
+//inline is used as they are in a header that can be included from several places. (similar to pargma once, but for functions)
+
 
 inline Product::Product() : ID(0), Name(""), Category(""), Price(0), Stock(0) {}
 

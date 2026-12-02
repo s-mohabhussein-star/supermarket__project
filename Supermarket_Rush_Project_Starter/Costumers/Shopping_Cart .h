@@ -4,13 +4,7 @@ using namespace std;
 #include "Car_Item.h"
 #include "../DataStructures/DynamicArray.h"
 
-// =====================================================================
-// ShoppingCart -- the K lines of one customer
-// =====================================================================
-// DynamicArray because K is only known when the line is read, lines are
-// added once and then accessed by index; nothing is removed from the middle.
-// CartItems are small values (two IDs and numbers), not Products, so
-// storing them by value does not break SHARE, MOVE, BUT DON'T COPY.
+
 
 class ShoppingCart {
 private:
@@ -24,18 +18,18 @@ public:
 
 	int GetSize() const { return items.getSize(); }
 
-	// Access a line by index (to read it, or to set the accepted quantity).
+	// Access a line with indexing
 	CartItem& GetItem(int index) { return items[index]; }
 	const CartItem& GetItem(int index) const { return items[index]; }
 
-	// Number of Items = sum of all requested quantities
+	
 	int TotalQuantity() const {
 		int total = 0;
 		for (int i = 0; i < items.getSize(); i++) total += items[i].getRequestedQty();
 		return total;
 	}
 
-	// Sum of accepted quantities (filled in checkpoint 2)
+	// Sum of accepted quantities
 	int AcceptedQuantity() const {
 		int total = 0;
 		for (int i = 0; i < items.getSize(); i++) total += items[i].getAcceptedQty();

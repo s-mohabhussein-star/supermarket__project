@@ -3,12 +3,7 @@
 using namespace std;
 #include "Shopping_Cart .h"
 
-// =====================================================================
-// Customer
-// =====================================================================
-// Allocated ONCE when its check-in event runs. After that only the
-// pointer moves: counter queue / Express queue -> counter (in service)
-// -> done list. It is deleted only at the end of the program.
+
 
 class Customer {
 public:
@@ -16,28 +11,28 @@ public:
 	enum Status { Waiting, InService, Done, Left, Unserved };
 
 private:
-	// ---- From the input file ----
+	//attributes
 	int ID;
-	Type CustomerType;      // current type (changes to Exp when escalated)
-	Type OriginalType;      // type at check-in (for statistics)
-	int CheckInTime;        // CT
+	Type CustomerType;  
+	Type OriginalType;  //pre-escalation (transactionary purposes)    
+	int CheckInTime;        
 	ShoppingCart cart;
 
-	// ---- State during the simulation ----
+	
 	Status CurrentStatus;
-	int priority;           // Express priority value (higher = served first)
-	bool autoEscalated;     // moved to Express after waiting more than AutoE
-	bool manuallyEscalated; // moved to Express by an Urgent (U) event
-	int queueCounterNumber; // counter whose queue it joined (0 = none / Express)
+	int priority;
+	bool autoEscalated;
+	bool manuallyEscalated;
+	int queueCounterNumber;
 
-	// ---- Results (filled when service starts / ends) ----
-	int counterNumber;      // counter that served it (0 = not served)
-	int waitTime;           // WT
-	int serviceTime;        // ST
-	int finishTime;         // FT = CT + WT + ST
-	int acceptedItems;      // ITEMS in the output
-	int billTotal;          // TOTAL in the output
-	bool undone;            // its transaction was undone -> STATUS = UNDONE
+	
+	int counterNumber;      
+	int waitTime;           
+	int serviceTime;        
+	int finishTime;
+	int acceptedItems;
+	int billTotal;          
+	bool undone;
 
 public:
 	Customer(int id, Type type, int checkInTime)
@@ -50,7 +45,7 @@ public:
 	Customer(const Customer&) = delete;
 	Customer& operator=(const Customer&) = delete;
 
-	// ---- Getters ----
+	//Gets
 	int GetID() const { return ID; }
 	Type GetCustomerType() const { return CustomerType; }
 	Type GetOriginalType() const { return OriginalType; }
@@ -71,7 +66,7 @@ public:
 	int GetBillTotal() const { return billTotal; }
 	bool IsUndone() const { return undone; }
 
-	// ---- Setters ----
+	//sets
 	void SetStatus(Status s) { CurrentStatus = s; }
 	void SetPriority(int p) { priority = p; }
 	void SetQueueCounterNumber(int n) { queueCounterNumber = n; }
@@ -83,7 +78,7 @@ public:
 	void SetBillTotal(int total) { billTotal = total; }
 	void MarkUndone() { undone = true; }
 
-	// Escalation keeps CT and the number of items; only the type changes.
+	// Escalation process
 	void Escalate(bool automatic) {
 		CustomerType = Exp;
 		queueCounterNumber = 0;
