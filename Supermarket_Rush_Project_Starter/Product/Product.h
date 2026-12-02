@@ -33,10 +33,7 @@ public:
 	bool decreaseStock(int amount);
 };
 
-// ---------------------------------------------------------------------
-// Bodies. Marked inline because they are in a header that can be
-// included from several places.
-// ---------------------------------------------------------------------
+//inline is used similar to pragma once
 
 inline Product::Product() : ID(0), Name(""), Category(""), Price(0), Stock(0) {}
 

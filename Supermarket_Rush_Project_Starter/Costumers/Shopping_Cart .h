@@ -4,13 +4,7 @@ using namespace std;
 #include "Car_Item.h"
 #include "../DataStructures/DynamicArray.h"
 
-// =====================================================================
-// ShoppingCart -- the K lines of one customer
-// =====================================================================
-// DynamicArray because K is only known when the line is read, lines are
-// added once and then accessed by index; nothing is removed from the middle.
-// CartItems are small values (two IDs and numbers), not Products, so
-// storing them by value does not break SHARE, MOVE, BUT DON'T COPY.
+
 
 class ShoppingCart {
 private:

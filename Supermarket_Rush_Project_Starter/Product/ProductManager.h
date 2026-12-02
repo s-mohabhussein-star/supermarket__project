@@ -5,19 +5,7 @@ using namespace std;
 #include "Product.h"
 #include "../DataStructures/DynamicArray.h"
 
-// =====================================================================
-// ProductManager -- the product catalogue
-// =====================================================================
-// ProductCatalogue (DynamicArray<Product*>) kept SORTED BY ID.
-//   - Search by ID is the most frequent operation (every cart line, every
-//     product event). Binary search on the sorted array: O(log n).
-//   - Add / Remove are rarer: find the place with binary search, then
-//     shift elements: O(n).
-//   - Search by name: linear O(n) (names are not sorted).
-//   - Sort report: copy the POINTERS into a temporary array and sort that
-//     with Sorter (quick sort). The products and the catalogue are untouched
-//     (SHARE, MOVE, BUT DON'T COPY).
-// The manager owns the products: it deletes them on Remove and at the end.
+
 
 class ProductManager {
 private:
@@ -97,6 +85,5 @@ public:
 		}
 	}
 
-	// Checkpoint 2:
-	//   void SortReport(char key, char order, ostream& out) const;  // uses Sorter on a pointer array
+	
 };

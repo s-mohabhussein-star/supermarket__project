@@ -12,12 +12,12 @@ public:
 	enum State { NotOpen, Free, Busy, OnBreak };
 
 private:
-	// ---- From the input file ----
-	int Number;               // counter number in file order (1, 2, 3, ...)
+	//attributes
+	int Number;
 	Type CounterType;
-	int OpenTime;             // OT
-	int BreakAfter;           // BA: break after serving this many customers
-	int BreakDuration;        // BD
+	int OpenTime;
+	int BreakAfter;
+	int BreakDuration;
 
 	State CurrentState;
 	Customer* currentCustomer;

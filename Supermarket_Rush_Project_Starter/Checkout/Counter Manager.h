@@ -19,7 +19,7 @@ public:
 	CounterManager(const CounterManager&) = delete;
 	CounterManager& operator=(const CounterManager&) = delete;
 
-	// Takes ownership of a counter allocated once with new (in file order).
+	
 	void AddCounter(Counter* c) {
 		if (c != nullptr) Counters.pushBack(c);
 	}

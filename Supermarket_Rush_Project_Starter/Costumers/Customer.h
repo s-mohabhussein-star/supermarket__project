@@ -3,12 +3,7 @@
 using namespace std;
 #include "Shopping_Cart .h"
 
-// =====================================================================
-// Customer
-// =====================================================================
-// Allocated ONCE when its check-in event runs. After that only the
-// pointer moves: counter queue / Express queue -> counter (in service)
-// -> done list. It is deleted only at the end of the program.
+
 
 class Customer {
 public:
@@ -46,7 +41,6 @@ public:
 		  queueCounterNumber(0), counterNumber(0), waitTime(0), serviceTime(0),
 		  finishTime(0), acceptedItems(0), billTotal(0), undone(false) {}
 
-	// A customer is never copied (SHARE, MOVE, BUT DON'T COPY).
 	Customer(const Customer&) = delete;
 	Customer& operator=(const Customer&) = delete;
 
