@@ -36,6 +36,10 @@ public:
 	//adding and removing and finding
 	bool AddProduct(Product* p) {
 		if (p == nullptr) return false;
+		if (p->getID() <= 0) return false;
+		if (p->getPrice() < 0 || p->getStock() < 0) return false;
+		if (p->getName().empty() || p->getCategory().empty()) return false;
+		if (ProductCatalogue.getSize() >= 1000) return false;
 		int pos;
 		if (BinarySearch(p->getID(), pos) != -1) return false;
 		ProductCatalogue.insertAt(pos, p);
@@ -45,12 +49,14 @@ public:
 
 	Product* GetProductByID(int id) const {
 		int pos;
+		if (id < 0) return nullptr;
 		int index = BinarySearch(id, pos);
 		return (index == -1) ? nullptr : ProductCatalogue[index];
 	}
 
 	
 	Product* GetProductByName(const string& name) const {
+		if (name.empty()) return nullptr;
 		for (int i = 0; i < ProductCatalogue.getSize(); i++)
 			if (ProductCatalogue[i]->getName() == name) return ProductCatalogue[i];
 		return nullptr;
@@ -58,6 +64,7 @@ public:
 
 	
 	bool RemoveProduct(int id) {
+		if (id < 0) return false;
 		int pos;
 		int index = BinarySearch(id, pos);
 		if (index == -1) return false;
@@ -65,6 +72,29 @@ public:
 		ProductCatalogue.removeAt(index);
 		return true;
 	}
+	
+	//updating and restocking
+	bool UpdateProduct(int id, const string& name, const string& category, int price, int stock) {
+		Product* p = GetProductByID(id);
+		if (p == nullptr) return false;
+		if (name.empty()) return false;
+		if(category.empty()) return false;
+		if (price < 0) return false;
+		if (stock < 0) return false;
+		p->setName(name);
+		p->setCategory(category);
+		p->setPrice(price);
+		p->setStock(stock);
+		return true;
+	}
+	bool RestockProduct(int id, int qty) {
+		Product* p = GetProductByID(id);
+		if (p == nullptr) return false;
+		if (qty <= 0) return false;
+		p->increaseStock(qty);
+		return true;
+	}
+
 	//gets
 	int GetTotalNoProducts() const { return ProductCatalogue.getSize(); }
 	Product* GetProduct(int index) const { return ProductCatalogue[index]; }
