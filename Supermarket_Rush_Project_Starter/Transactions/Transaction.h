@@ -13,7 +13,6 @@ struct TransactionLine {
 class Transaction {
 private:
 	int Number;         // 1, 2, 3, ... in order of creation
-	int CustomerID;
 	int CounterNumber;
 	int FinishTime;
 	DynamicArray<TransactionLine> Lines;
@@ -21,7 +20,7 @@ private:
 
 public:
 	Transaction(int number, int customerID, int counterNumber, int finishTime)
-		: Number(number), CustomerID(customerID), CounterNumber(counterNumber),
+		: Number(number), CounterNumber(counterNumber),
 		  FinishTime(finishTime), Lines(4), BillTotal(0) {}
 
 	Transaction(const Transaction&) = delete;
@@ -37,7 +36,6 @@ public:
 	}
 
 	int GetNumber() const { return Number; }
-	int GetCustomerID() const { return CustomerID; }
 	int GetCounterNumber() const { return CounterNumber; }
 	int GetFinishTime() const { return FinishTime; }
 	int GetBillTotal() const { return BillTotal; }

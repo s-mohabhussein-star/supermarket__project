@@ -3,6 +3,7 @@
 using namespace std;
 
 
+
 class Product
 {
 private:
@@ -29,9 +30,10 @@ public:
 	void setStock(int stock);
 
 	void increaseStock(int amount);
-	bool decreaseStock(int amount); // false (and no change) if not enough stock
+	bool decreaseStock(int amount);
 };
 
+//inline is used similar to pragma once
 
 inline Product::Product() : ID(0), Name(""), Category(""), Price(0), Stock(0) {}
 

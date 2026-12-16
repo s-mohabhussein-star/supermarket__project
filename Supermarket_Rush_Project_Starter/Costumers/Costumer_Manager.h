@@ -7,16 +7,17 @@ using namespace std;
 #include "../DataStructures/LinkedList.h"
 
 
+
 class CustomerManager {
 private:
 	DynamicArray<Customer*> allCustomers;
 	PriorityQueue<Customer*> expressQueue;
 	LinkedList<Customer*> doneList;
 
-	// ---- Statistics ----
-	int leftCount;          // customers who left (L event)
-	int unservedCount;      // all cart lines rejected
-	int rejectedUnits;      // total rejected units of all customers
+	
+	int leftCount;
+	int unservedCount;
+	int rejectedUnits;
 
 public:
 	CustomerManager() : leftCount(0), unservedCount(0), rejectedUnits(0) {}
@@ -28,12 +29,12 @@ public:
 	CustomerManager(const CustomerManager&) = delete;
 	CustomerManager& operator=(const CustomerManager&) = delete;
 
-	// Takes ownership of a customer that was allocated once with new.
+	
 	void AddCustomer(Customer* c) {
 		if (c != nullptr) allCustomers.pushBack(c);
 	}
 
-	// O(1) when IDs are 1, 2, 3, ... in order; falls back to a linear search.
+	
 	Customer* GetCustomerByID(int id) const {
 		int index = id - 1;
 		if (index >= 0 && index < allCustomers.getSize() && allCustomers[index]->GetID() == id)
@@ -53,11 +54,11 @@ public:
 		return n;
 	}
 
-	// ---- Lists used by the simulation (checkpoint 2) ----
+	
 	PriorityQueue<Customer*>& GetExpressQueue() { return expressQueue; }
 	LinkedList<Customer*>& GetDoneList() { return doneList; }
 
-	// ---- Statistics ----
+	
 	void IncrementLeft() { leftCount++; }
 	void IncrementUnserved() { unservedCount++; }
 	void AddRejectedUnits(int n) { if (n > 0) rejectedUnits += n; }
@@ -65,5 +66,5 @@ public:
 	int GetUnservedCount() const { return unservedCount; }
 	int GetRejectedUnits() const { return rejectedUnits; }
 
-
+	
 };

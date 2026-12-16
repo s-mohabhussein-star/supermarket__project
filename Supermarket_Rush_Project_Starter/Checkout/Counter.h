@@ -12,24 +12,22 @@ public:
 	enum State { NotOpen, Free, Busy, OnBreak };
 
 private:
-	
-	int Number;               
+	//attributes
+	int Number;
 	Type CounterType;
-	int OpenTime;            
-	int BreakAfter;           
-	int BreakDuration;        
+	int OpenTime;
+	int BreakAfter;
+	int BreakDuration;
 
-	// ---- State during the simulation ----
 	State CurrentState;
-	Customer* currentCustomer;      // customer in service (nullptr if none)
-	int busyUntil;                  // finish time of the current customer
-	int breakEndTime;               // time the current break ends
-	int servedSinceBreak;           // counts up to BreakAfter
-	int customersServed;            // total served by this counter
+	Customer* currentCustomer;
+	int busyUntil;
+	int breakEndTime;
+	int servedSinceBreak
+	int customersServed;
 	LinkedQueue<Customer*> CustomerQueue;
 
 public:
-	// type is the letter from the input file: 'E' = Express, 'S' = Standard
 	Counter(int number, char type, int openTime, int breakAfter, int breakDuration)
 		: Number(number), CounterType(type == 'E' ? Exp : Reg), OpenTime(openTime),
 		  BreakAfter(breakAfter), BreakDuration(breakDuration),
@@ -59,14 +57,14 @@ public:
 
 	bool IsAvailable() const { return CurrentState == Free; }
 
-	// Load = customers waiting in the queue + 1 if busy or on a break
+
 	int GetLoad() const {
 		int load = CustomerQueue.getSize();
 		if (CurrentState == Busy || CurrentState == OnBreak) load++;
 		return load;
 	}
 
-	// ---- Setters ----
+	//sets
 	void SetState(State s) { CurrentState = s; }
 	void SetCurrentCustomer(Customer* c) { currentCustomer = c; }
 	void SetBusyUntil(int t) { busyUntil = t; }
@@ -74,7 +72,7 @@ public:
 	void SetServedSinceBreak(int n) { servedSinceBreak = n; }
 	void IncrementServed() { servedSinceBreak++; customersServed++; }
 
-	// ---- Queue ops ----
+	//Queue ops
 	void EnqueueCustomer(Customer* customer) { CustomerQueue.enqueue(customer); }
 
 	// Removes and returns the front customer, or nullptr if the queue is empty.
@@ -84,12 +82,12 @@ public:
 		return c;
 	}
 
-	// Removes a customer from the middle (Leave or escalation).
+	//remove for escalation or leaving event
 	bool RemoveCustomer(Customer* c) { return CustomerQueue.remove(c); }
 
 	bool HasWaiting() const { return !CustomerQueue.isEmpty(); }
 
-	// ---- Display ----
+	//Display
 	void DisplayCounterStatus() const {
 		cout << "Counter " << Number << " (" << (CounterType == Exp ? "Express" : "Standard")
 		     << "): opens at t=" << OpenTime << ", break after " << BreakAfter

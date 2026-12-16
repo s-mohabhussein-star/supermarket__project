@@ -19,20 +19,20 @@ public:
 	CounterManager(const CounterManager&) = delete;
 	CounterManager& operator=(const CounterManager&) = delete;
 
-
+	
 	void AddCounter(Counter* c) {
 		if (c != nullptr) Counters.pushBack(c);
 	}
 
 	int GetTotalCounters() const { return Counters.getSize(); }
 
-	// index 0 .. N-1
+	
 	Counter* GetCounter(int index) const {
 		if (index < 0 || index >= Counters.getSize()) return nullptr;
 		return Counters[index];
 	}
 
-	// number 1 .. N
+	
 	Counter* GetCounterByNumber(int number) const { return GetCounter(number - 1); }
 
 	int CountByType(Counter::Type type) const {

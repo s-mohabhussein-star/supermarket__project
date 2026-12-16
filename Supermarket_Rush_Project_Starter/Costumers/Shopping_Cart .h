@@ -5,6 +5,7 @@ using namespace std;
 #include "../DataStructures/DynamicArray.h"
 
 
+
 class ShoppingCart {
 private:
 	DynamicArray<CartItem> items;
@@ -17,18 +18,18 @@ public:
 
 	int GetSize() const { return items.getSize(); }
 
-	// Access a line by index (to read it, or to set the accepted quantity).
+	// Access a line with indexing
 	CartItem& GetItem(int index) { return items[index]; }
 	const CartItem& GetItem(int index) const { return items[index]; }
 
-	// Number of Items = sum of all requested quantities
+	
 	int TotalQuantity() const {
 		int total = 0;
 		for (int i = 0; i < items.getSize(); i++) total += items[i].getRequestedQty();
 		return total;
 	}
 
-	// Sum of accepted quantities (filled in checkpoint 2)
+	// Sum of accepted quantities
 	int AcceptedQuantity() const {
 		int total = 0;
 		for (int i = 0; i < items.getSize(); i++) total += items[i].getAcceptedQty();
