@@ -1,7 +1,4 @@
 #pragma once
-// =====================================================================
-// FileManager.h -- reads the input file and fills the lists
-// =====================================================================
 
 
 
@@ -45,9 +42,7 @@ public:
     }
 
 private:
-    // Line 1:   N PAY BAG PE PS
-    // N lines:  TYP OT BA BD
-    // 1 line:   AutoE
+    =
     bool readHeader(ifstream& file, Utilities& util, CounterManager& counters) {
         int n;
         if (!(file >> n >> util.PAY >> util.BAG >> util.PE >> util.PS)) {
@@ -101,7 +96,7 @@ private:
     }
 
     // 1 line:   M
-    // M lines:  one event each (already sorted by TS in the file)
+    // M lines:  one event each 
     bool readEvents(ifstream& file, EventManager& events) {
         int m;
         if (!(file >> m)) {
@@ -139,7 +134,7 @@ private:
             for (int j = 0; j < k; j++) {
                 int pid, qty;
                 if (!(file >> pid >> qty)) {
-                    delete e;           // don't leak the half-built event
+                    delete e;         
                     return nullptr;
                 }
                 e->setLine(j, pid, qty);

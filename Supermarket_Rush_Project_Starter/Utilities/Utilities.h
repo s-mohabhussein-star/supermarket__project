@@ -1,9 +1,4 @@
 #pragma once
-// =====================================================================
-// Utilities.h -- simulation constants read from the input file
-// =====================================================================
-// Kept in one struct and passed by reference, because global
-// variables are not allowed in the project.
 
 struct Utilities {
     int PAY   = 0; // payment duration

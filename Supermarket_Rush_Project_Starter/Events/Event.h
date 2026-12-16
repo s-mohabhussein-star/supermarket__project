@@ -1,23 +1,11 @@
 #pragma once
-// =====================================================================
-// Event.h -- every event line of the input file as a class
-// =====================================================================
-// Every event has a type letter and a timestamp (TS). The other values
-// depend on the type, so each type is its own class derived from Event.
-// The events list stores Event* (base-class pointers), so a single list
-// holds all event types (polymorphism).
-//
-// Checkpoint 1: events only STORE their data (loaded by FileManager).
-// Checkpoint 2: add a pure virtual execute(...) to Event and implement
-//               it in each derived class.
 
 #include <iostream>
 #include <string>
 using namespace std;
 
-// ---------------------------------------------------------------------
 // Base class
-// ---------------------------------------------------------------------
+
 class Event {
 protected:
     char type;      // 'C','L','U','A','D','M','R','F','G','O','Z'
@@ -38,9 +26,8 @@ public:
     // virtual void execute(SimulationEngine& engine) = 0;
 };
 
-// =====================================================================
+
 // Customer events
-// =====================================================================
 
 // C TYP TS ID K P1 Q1 ... PK QK  -- a customer checks in
 class CheckInEvent : public Event {
@@ -69,8 +56,7 @@ public:
         delete[] quantities;
     }
 
-    // Copying would make two objects delete the same arrays, so it is
-    // disabled (and the rule is SHARE, MOVE, BUT DON'T COPY anyway).
+    
     CheckInEvent(const CheckInEvent&) = delete;
     CheckInEvent& operator=(const CheckInEvent&) = delete;
 
@@ -101,7 +87,7 @@ public:
     }
 };
 
-// L TS ID  -- a waiting customer leaves
+// L TS ID  
 class LeaveEvent : public Event {
 private:
     int customerID;
@@ -113,7 +99,7 @@ public:
     }
 };
 
-// U TS ID  -- a waiting Regular customer is escalated to Express
+// U TS ID  
 class UrgentEvent : public Event {
 private:
     int customerID;
@@ -125,9 +111,7 @@ public:
     }
 };
 
-// =====================================================================
 // Product events
-// =====================================================================
 
 // A TS PID NAME CATEGORY PRICE STOCK  -- add a new product
 class AddEvent : public Event {
@@ -240,9 +224,7 @@ public:
     }
 };
 
-// =====================================================================
 // Transaction event
-// =====================================================================
 
 // Z TS  -- undo the last transaction
 class UndoEvent : public Event {

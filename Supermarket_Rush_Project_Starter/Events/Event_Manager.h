@@ -1,18 +1,5 @@
 #pragma once
-// =====================================================================
-// Event_Manager.h -- owns the list of all events
-// =====================================================================
-// FileManager fills the events list once at startup. The simulation
-// then asks, at every time step t: "give me the next event that runs
-// at time t" until there are none left for t.
-//
-// Data structure: LinkedQueue<Event*>
-//   - The input file is already sorted by timestamp, so the order we read
-//     the events in is the order they run in. That's FIFO -> a queue.
-//   - The only operations needed are: append at the end while loading,
-//     look at the front, remove the front. All are O(1) in a linked queue.
-//   - We never search or delete from the middle, so a linked list or an
-//     array would offer nothing extra.
+
 
 #include <iostream>
 using namespace std;
@@ -49,16 +36,7 @@ public:
         return events.peek(front) && front->getTimestamp() == t;
     }
 
-    // Removes and returns the front event if it runs at time t,
-    // otherwise returns nullptr. O(1)
-    // The caller executes the event and then deletes it.
-    //
-    // Usage in the simulation loop (checkpoint 2):
-    //   Event* e;
-    //   while ((e = eventManager.getNextEventAt(t)) != nullptr) {
-    //       e->execute(...);
-    //       delete e;
-    //   }
+    
     Event* getNextEventAt(int t) {
         if (!hasEventAt(t)) return nullptr;
         Event* e;

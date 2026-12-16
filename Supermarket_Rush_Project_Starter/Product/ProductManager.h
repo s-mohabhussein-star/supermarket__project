@@ -51,7 +51,7 @@ public:
 		int index = BinarySearch(id, pos);
 		return (index == -1) ? nullptr : ProductCatalogue[index];
 	}
-
+	 
 	// O(n)
 	Product* GetProductByName(const string& name) const {
 		for (int i = 0; i < ProductCatalogue.getSize(); i++)
