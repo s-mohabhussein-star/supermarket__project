@@ -39,6 +39,12 @@ public:
         return head;
     }
 
+    // Calls f(element) for every element, head to tail. O(n)
+    template <typename F>
+    void forEach(F f) const {
+        for (Node<T>* cur = head; cur != nullptr; cur = cur->next) f(cur->data);
+    }
+
     void clear() {
         Node<T>* curr = head;
         while (curr != nullptr) {

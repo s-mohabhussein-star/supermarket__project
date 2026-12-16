@@ -1,46 +1,43 @@
 #pragma once
 
+// Sorting on an array of elements (we always sort arrays of POINTERS, so
+// no Product or Customer is ever copied).
 template <typename T>
 class Sorter {
 private:
-    // Swaps two elements
-    static void swap(T& a, T& b) {
-        T temp = a;
-        a = b;
-        b = temp;
+    // Merges arr[low..mid] and arr[mid+1..high] using tmp as scratch space.
+    // Takes from the left half unless the right element must come first,
+    // so equal elements keep their order (stable).
+    template <typename Compare>
+    static void merge(T* arr, T* tmp, int low, int mid, int high, Compare comp) {
+        int i = low, j = mid + 1, k = low;
+        while (i <= mid && j <= high) {
+            if (comp(arr[j], arr[i])) tmp[k++] = arr[j++];
+            else                      tmp[k++] = arr[i++];
+        }
+        while (i <= mid)  tmp[k++] = arr[i++];
+        while (j <= high) tmp[k++] = arr[j++];
+        for (int x = low; x <= high; x++) arr[x] = tmp[x];
     }
 
-    // Partitions the array around a pivot using a custom comparator
     template <typename Compare>
-    static int partition(T* arr, int low, int high, Compare comp) {
-        T pivot = arr[high];
-        int i = low - 1;
-
-        for (int j = low; j < high; j++) {
-            if (comp(arr[j], pivot)) {
-                i++;
-                swap(arr[i], arr[j]);
-            }
-        }
-        swap(arr[i + 1], arr[high]);
-        return i + 1;
-    }
-
-    // Recursive Quick Sort helper
-    template <typename Compare>
-    static void quickSortHelper(T* arr, int low, int high, Compare comp) {
-        if (low < high) {
-            int pi = partition(arr, low, high, comp);
-            quickSortHelper(arr, low, pi - 1, comp);
-            quickSortHelper(arr, pi + 1, high, comp);
-        }
+    static void mergeSortHelper(T* arr, T* tmp, int low, int high, Compare comp) {
+        if (low >= high) return;
+        int mid = low + (high - low) / 2;
+        mergeSortHelper(arr, tmp, low, mid, comp);
+        mergeSortHelper(arr, tmp, mid + 1, high, comp);
+        merge(arr, tmp, low, mid, high, comp);
     }
 
 public:
-    // Sorts an array in-place using Quick Sort with a custom comparator
+    // Merge sort: O(n log n) in the best, average AND worst case (quick sort with
+    // a last-element pivot is O(n^2) on already sorted data). Needs O(n) extra space.
+    // comp(a, b) must return true when a has to come BEFORE b.
     template <typename Compare>
-    static void quickSort(T* arr, int size, Compare comp) {
+    static void mergeSort(T* arr, int size, Compare comp) {
         if (arr == nullptr || size <= 1) return;
-        quickSortHelper(arr, 0, size - 1, comp);
+        T* tmp = new T[size];
+        mergeSortHelper(arr, tmp, 0, size - 1, comp);
+        delete[] tmp;
     }
 };

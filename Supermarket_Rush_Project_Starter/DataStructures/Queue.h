@@ -87,6 +87,12 @@ public:
         return true;
     }
 
+    // Calls f(element) for every element, front to back, without removing. O(n)
+    template <typename F>
+    void forEach(F f) const {
+        for (Node<T>* cur = frontNode; cur != nullptr; cur = cur->next) f(cur->data);
+    }
+
     // Clears all elements from the queue
     void clear() {
         T dummy;

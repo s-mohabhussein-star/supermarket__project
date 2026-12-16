@@ -19,55 +19,57 @@ private:
     }
 
 public:
-    // Constructor
     DynamicArray(int initialCapacity = 10) {
+        if (initialCapacity < 1) initialCapacity = 1;
         capacity = initialCapacity;
         size = 0;
         data = new T[capacity];
     }
 
-    // Destructor
     ~DynamicArray() {
         delete[] data;
     }
 
-    // Adds an element to the end of the array
+    // The class owns a raw array, so copying would double-delete it.
+    DynamicArray(const DynamicArray&) = delete;
+    DynamicArray& operator=(const DynamicArray&) = delete;
+
+    // Adds an element to the end of the array. O(1) amortized
     void pushBack(T val) {
-        if (size == capacity) {
-            resize();
-        }
+        if (size == capacity) resize();
         data[size++] = val;
     }
 
-    // Removes an element at a specific index; returns false if out of bounds
+    // Inserts at index (0..size), shifting the rest right. O(n)
+    bool insertAt(int index, T val) {
+        if (index < 0 || index > size) return false;
+        if (size == capacity) resize();
+        for (int i = size; i > index; i--) data[i] = data[i - 1];
+        data[index] = val;
+        size++;
+        return true;
+    }
+
+    // Removes the element at index, shifting the rest left. O(n)
     bool removeAt(int index) {
         if (index < 0 || index >= size) return false;
-        for (int i = index; i < size - 1; i++) {
-            data[i] = data[i + 1];
-        }
+        for (int i = index; i < size - 1; i++) data[i] = data[i + 1];
         size--;
         return true;
     }
 
-    // Safely retrieves an element at a specific index; returns false if out of bounds
     bool get(int index, T& outVal) const {
         if (index < 0 || index >= size) return false;
         outVal = data[index];
         return true;
     }
 
-    // Direct array access operator
-    T& operator[](int index) {
-        return data[index];
-    }
+    T& operator[](int index) { return data[index]; }
+    const T& operator[](int index) const { return data[index]; }
 
-    // Returns the current number of elements
-    int getSize() const {
-        return size;
-    }
+    int getSize() const { return size; }
+    bool isEmpty() const { return size == 0; }
 
-    // Checks if the array is empty
-    bool isEmpty() const {
-        return size == 0;
-    }
+    // Removes all elements (keeps the memory). O(1)
+    void clear() { size = 0; }
 };

@@ -52,6 +52,12 @@ public:
         return true;
     }
 
+    // Calls f(element) for every element, top to bottom (newest first). O(n)
+    template <typename F>
+    void forEach(F f) const {
+        for (Node<T>* cur = topNode; cur != nullptr; cur = cur->next) f(cur->data);
+    }
+
     // Clears all elements from the stack
     void clear() {
         T dummy;
