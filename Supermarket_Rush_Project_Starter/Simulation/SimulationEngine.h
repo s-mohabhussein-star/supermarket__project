@@ -41,13 +41,10 @@ public:
 	void PrintLoadedData() const {
 		cout << "\nPAY=" << util.PAY << " BAG=" << util.BAG << " PE=" << util.PE
 		     << " PS=" << util.PS << " AutoE=" << util.AutoE << endl;
-
 		cout << "\nCounters (" << counterManager.GetTotalCounters() << "):" << endl;
 		counterManager.DisplayAllCounterStatus();
-
 		cout << "\nProducts (" << productManager.GetTotalNoProducts() << "), sorted by ID:" << endl;
 		productManager.DisplayProductCatalogue();
-
 		cout << endl;
 		eventManager.printAll(cout);
 	}
