@@ -4,6 +4,7 @@
 using namespace std;
 #include "Product.h"
 #include "../DataStructures/DynamicArray.h"
+#include "../DataStructures/Sorter.h"
 
 
 
@@ -53,13 +54,8 @@ public:
 		int index = BinarySearch(id, pos);
 		return (index == -1) ? nullptr : ProductCatalogue[index];
 	}
-<<<<<<< HEAD
-	 
-	// O(n)
-=======
 
-	
->>>>>>> a906e25759b15ab94df0737eab1338b36483bbb9
+
 	Product* GetProductByName(const string& name) const {
 		if (name.empty()) return nullptr;
 		for (int i = 0; i < ProductCatalogue.getSize(); i++)
@@ -120,5 +116,54 @@ public:
 		}
 	}
 
-	
+	// ====== START: Norhan's Tasks (Product Sorting ) ======
+    static bool cmpPriceAsc(const Product* a, const Product* b) {
+        if (a->getPrice() != b->getPrice()) return a->getPrice() < b->getPrice();
+        return a->getID() < b->getID();
+    }
+    static bool cmpPriceDesc(const Product* a, const Product* b) {
+        if (a->getPrice() != b->getPrice()) return a->getPrice() > b->getPrice();
+        return a->getID() < b->getID();
+    }
+    static bool cmpStockAsc(const Product* a, const Product* b) {
+        if (a->getStock() != b->getStock()) return a->getStock() < b->getStock();
+        return a->getID() < b->getID();
+    }
+    static bool cmpStockDesc(const Product* a, const Product* b) {
+        if (a->getStock() != b->getStock()) return a->getStock() > b->getStock();
+        return a->getID() < b->getID();
+    }
+
+    void SortReport(char key, char order, ostream& out) const {
+        int n = ProductCatalogue.getSize();
+        if (n == 0) {
+            out << "No products in catalogue." << endl;
+            return;
+        }
+
+        // Copy pointers into a temporary array so ProductCatalogue stays sorted by ID
+        Product** tempArr = new Product*[n];
+        for (int i = 0; i < n; i++) {
+            tempArr[i] = ProductCatalogue[i];
+        }
+
+        bool isAsc = (order == 'A' || order == 'a');
+        if (key == 'P' || key == 'p') {
+            if (isAsc) Sorter<Product*>::mergeSort(tempArr, n, cmpPriceAsc);
+            else       Sorter<Product*>::mergeSort(tempArr, n, cmpPriceDesc);
+        }
+        else if (key == 'S' || key == 's') {
+            if (isAsc) Sorter<Product*>::mergeSort(tempArr, n, cmpStockAsc);
+            else       Sorter<Product*>::mergeSort(tempArr, n, cmpStockDesc);
+        }
+
+        for (int i = 0; i < n; i++) {
+            Product* p = tempArr[i];
+            out << " " << p->getID() << " " << p->getName() << " " << p->getCategory()
+                << " " << p->getPrice() << " " << p->getStock() << endl;
+        }
+
+        delete[] tempArr;
+    }
+    // ====== END: Norhan's Tasks ======
 };
