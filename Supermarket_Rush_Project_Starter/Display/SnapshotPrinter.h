@@ -6,6 +6,7 @@ using namespace std;
 #include "../Costumers/Costumer_Manager.h"
 #include "../Product/ProductManager.h"
 #include "../Transactions/Transaction_Manager.h"
+#include "../Checkout/CheckoutScheduler.h"
 
 // Interactive mode: prints the whole system state at the end of a time step.
 // It only reads the managers through their public functions and forEach.
@@ -14,7 +15,7 @@ public:
     static const int LOW_STOCK = 5;   // "low stock" threshold
 
     static void Print(ostream& out, int t, CounterManager& counters, CustomerManager& customers,
-        ProductManager& products, TransactionManager& transactions) {
+        ProductManager& products, TransactionManager& transactions, CheckoutScheduler& scheduler) {
         out << "\n======== Timestep " << t << " ========" << endl;
 
         // Counters + their queues
@@ -41,8 +42,8 @@ public:
 
         // Express customers in service order
         out << "Waiting Express: ";
-        if (customers.GetExpressQueue().isEmpty()) out << "(none)";
-        customers.GetExpressQueue().forEach([&](Customer* cu) {
+        if (scheduler.GetExpressQueue().isEmpty()) out << "(none)";
+        scheduler.GetExpressQueue().forEach([&](Customer* cu) {
             out << "[" << cu->GetID() << " items=" << cu->GetTotalItems() << "] ";
             });
         out << endl;

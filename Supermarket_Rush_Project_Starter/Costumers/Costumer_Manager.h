@@ -11,7 +11,6 @@ using namespace std;
 class CustomerManager {
 private:
 	DynamicArray<Customer*> allCustomers;
-	PriorityQueue<Customer*> expressQueue;
 	LinkedList<Customer*> doneList;
 
 	
@@ -55,7 +54,6 @@ public:
 	}
 
 	
-	PriorityQueue<Customer*>& GetExpressQueue() { return expressQueue; }
 	LinkedList<Customer*>& GetDoneList() { return doneList; }
 
 	

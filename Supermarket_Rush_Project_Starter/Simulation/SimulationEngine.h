@@ -151,7 +151,7 @@ public:
 
     // Interactive mode: prints the whole system, then waits for Enter.
     void ShowSnapshot(int t) {
-        SnapshotPrinter::Print(cout, t, counterManager, customerManager, productManager, transactionManager);
+        SnapshotPrinter::Print(cout, t, counterManager, customerManager, productManager, transactionManager, scheduler);
         cin.get();                         // wait for Enter
     }
 
