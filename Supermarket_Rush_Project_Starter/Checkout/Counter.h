@@ -23,7 +23,7 @@ private:
 	Customer* currentCustomer;
 	int busyUntil;
 	int breakEndTime;
-	int servedSinceBreak
+	int servedSinceBreak;
 	int customersServed;
 	LinkedQueue<Customer*> CustomerQueue;
 
