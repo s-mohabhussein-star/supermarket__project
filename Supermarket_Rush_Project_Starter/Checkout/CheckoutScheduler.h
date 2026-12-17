@@ -255,34 +255,39 @@ public:
     }
 
     // Step 5 called by SimulationEngine.h: assign free counters (Express customers first)
-    void AssignCounters(int t) {
+    void AssignCounters(int t) { // avoiding counter from staying idle when customer buys nothing
         int totalCounters = counterManager.GetTotalCounters();
         for (int i = 0; i < totalCounters; i++) {
             Counter* cnt = counterManager.GetCounter(i);
-            if (cnt == nullptr || cnt->GetState() != Counter::Free) continue;
+            if (cnt == nullptr) continue;
 
-            Customer* nextCust = nullptr;
-            if (cnt->GetType() == Counter::Exp) {
-                if (HasExpressWaiting()) {
-                    nextCust = DequeueExpressCustomer();
-                } else {
-                    // If no Express waiting, help a regular counter queue
-                    for (int r = 0; r < totalCounters; r++) {
-                        Counter* regCnt = counterManager.GetCounter(r);
-                        if (regCnt != nullptr && regCnt->GetType() == Counter::Reg && regCnt->HasWaiting()) {
-                            nextCust = regCnt->DequeueCustomer();
-                            break;
+            // Keep trying while the counter is still free: a customer who can buy
+            // nothing (StartService returns false) must not waste the counter.
+            while (cnt->GetState() == Counter::Free) { //new change here <<
+                Customer* nextCust = nullptr;
+                if (cnt->GetType() == Counter::Exp) {
+                    if (HasExpressWaiting()) {
+                        nextCust = DequeueExpressCustomer();
+                    }
+                    else {
+                        // If no Express waiting, help a regular counter queue
+                        for (int r = 0; r < totalCounters; r++) {
+                            Counter* regCnt = counterManager.GetCounter(r);
+                            if (regCnt != nullptr && regCnt->GetType() == Counter::Reg && regCnt->HasWaiting()) {
+                                nextCust = regCnt->DequeueCustomer();
+                                break;
+                            }
                         }
                     }
                 }
-            } else {
-                // Regular counter serves from its own queue
-                if (cnt->HasWaiting()) {
-                    nextCust = cnt->DequeueCustomer();
+                else {
+                    // Regular counter serves from its own queue
+                    if (cnt->HasWaiting()) {
+                        nextCust = cnt->DequeueCustomer();
+                    }
                 }
-            }
 
-            if (nextCust != nullptr) {
+                if (nextCust == nullptr) break;      // nobody left for this counter
                 checkoutProcessor.StartService(cnt, nextCust, t);
             }
         }
