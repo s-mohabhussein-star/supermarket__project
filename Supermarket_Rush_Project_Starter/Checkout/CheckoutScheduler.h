@@ -18,10 +18,30 @@ private:
 
     // ====== START: Norhan's Tasks (Express Priority Queue) ======
     PriorityQueue<Customer*> expressQueue;
-  
+    
 
     // Helper for regular customers waiting when no counter is open yet
     DynamicArray<Customer*> pendingRegular;
+
+    // Helper to find the open regular counter with the minimum load
+    Counter* FindShortestRegularCounter() const {
+        Counter* best = nullptr;
+        int minLoad = -1;
+        int totalCounters = counterManager.GetTotalCounters();
+
+        for (int i = 0; i < totalCounters; i++) {
+            Counter* cnt = counterManager.GetCounter(i);
+            if (cnt == nullptr) continue;
+            if (cnt->GetType() != Counter::Reg || cnt->GetState() == Counter::NotOpen) continue;
+
+            int load = cnt->GetLoad();
+            if (best == nullptr || load < minLoad) {
+                best = cnt;
+                minLoad = load;
+            }
+        }
+        return best;
+    }
 
 public:
     // Constructor matching SimulationEngine.h
@@ -81,10 +101,10 @@ public:
     void FlushPending() {
         for (int i = 0; i < pendingRegular.getSize(); ) {
             Customer* c = pendingRegular[i];
-            Counter* bestReg = counterManager.GetShortestRegularCounter();
+            Counter* bestReg = FindShortestRegularCounter();
             if (bestReg != nullptr) {
                 bestReg->EnqueueCustomer(c);
-                c->SetQueueCounterNumber(bestReg->GetCounterNumber());
+                c->SetQueueCounterNumber(bestReg->GetNumber());
                 pendingRegular.removeAt(i);
             } else {
                 i++;
@@ -99,12 +119,19 @@ public:
             Counter* cnt = counterManager.GetCounter(i);
             if (cnt == nullptr || cnt->GetType() != Counter::Reg) continue;
 
+            LinkedQueue<Customer*>& q = cnt->GetQueue();
+            int qSize = q.getSize();
             DynamicArray<Customer*> toEscalate;
-            int qSize = cnt->GetQueueSize();
+
+            // Rotate through the queue to inspect customers without losing order
             for (int k = 0; k < qSize; k++) {
-                Customer* c = cnt->GetCustomerAt(k);
-                if (c != nullptr && (t - c->GetCheckInTime()) >= util.AutoE) {
-                    toEscalate.pushBack(c);
+                Customer* c = nullptr;
+                q.dequeue(c);
+                if (c != nullptr) {
+                    q.enqueue(c);
+                    if ((t - c->GetCheckInTime()) >= util.AutoE) {
+                        toEscalate.pushBack(c);
+                    }
                 }
             }
 
@@ -129,7 +156,7 @@ public:
                     // If no Express waiting, help a regular counter queue
                     for (int r = 0; r < totalCounters; r++) {
                         Counter* regCnt = counterManager.GetCounter(r);
-                        if (regCnt != nullptr && regCnt->GetType() == Counter::Reg && !regCnt->IsQueueEmpty()) {
+                        if (regCnt != nullptr && regCnt->GetType() == Counter::Reg && regCnt->HasWaiting()) {
                             nextCust = regCnt->DequeueCustomer();
                             break;
                         }
@@ -137,7 +164,7 @@ public:
                 }
             } else {
                 // Regular counter serves from its own queue
-                if (!cnt->IsQueueEmpty()) {
+                if (cnt->HasWaiting()) {
                     nextCust = cnt->DequeueCustomer();
                 }
             }
@@ -154,8 +181,9 @@ public:
         int totalCounters = counterManager.GetTotalCounters();
         for (int i = 0; i < totalCounters; i++) {
             Counter* cnt = counterManager.GetCounter(i);
-            if (cnt != nullptr && !cnt->IsQueueEmpty()) return true;
+            if (cnt != nullptr && cnt->HasWaiting()) return true;
         }
         return false;
     }
 };
+   
