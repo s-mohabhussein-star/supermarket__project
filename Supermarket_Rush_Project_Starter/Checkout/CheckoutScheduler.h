@@ -18,10 +18,56 @@ private:
 
     // ====== START: Norhan's Tasks (Express Priority Queue) ======
     PriorityQueue<Customer*> expressQueue;
-    
 
     // Helper for regular customers waiting when no counter is open yet
     DynamicArray<Customer*> pendingRegular;
+
+    // ====== Bonus 3: Smart Lane Switching ======
+    bool switchModeEnabled;
+    int switchThreshold;     // Waiting time threshold to become switch-eligible
+    int numCountersDist;     // Size of the N x N distance matrix
+    int** distanceMatrix;    // distanceMatrix[i][j] = walking time from counter i to j (0-indexed)
+
+    // Helper: free distance matrix memory
+    void FreeDistanceMatrix() {
+        if (distanceMatrix != nullptr) {
+            for (int i = 0; i < numCountersDist; i++) {
+                delete[] distanceMatrix[i];
+            }
+            delete[] distanceMatrix;
+            distanceMatrix = nullptr;
+        }
+        numCountersDist = 0;
+    }
+
+    // Search Algorithm: Find nearest available counter (same type preference) — O(C)
+    Counter* FindNearestAvailableCounter(Counter* fromCounter) const {
+        if (fromCounter == nullptr || distanceMatrix == nullptr) return nullptr;
+
+        int fromIdx = fromCounter->GetNumber() - 1;
+        if (fromIdx < 0 || fromIdx >= numCountersDist) return nullptr;
+
+        Counter* best = nullptr;
+        int minDist = -1;
+        int totalCounters = counterManager.GetTotalCounters();
+
+        for (int i = 0; i < totalCounters; i++) {
+            Counter* cnt = counterManager.GetCounter(i);
+            if (cnt == nullptr || cnt == fromCounter) continue;
+            // Must be Free and respect the same Express/Standard preference
+            if (cnt->GetState() != Counter::Free || cnt->GetType() != fromCounter->GetType()) continue;
+
+            int toIdx = cnt->GetNumber() - 1;
+            if (toIdx < 0 || toIdx >= numCountersDist) continue;
+
+            int dist = distanceMatrix[fromIdx][toIdx];
+            if (best == nullptr || dist < minDist) {
+                best = cnt;
+                minDist = dist;
+            }
+        }
+        return best;
+    }
 
     // Helper to find the open regular counter with the minimum load
     Counter* FindShortestRegularCounter() const {
@@ -46,7 +92,13 @@ private:
 public:
     // Constructor matching SimulationEngine.h
     CheckoutScheduler(CounterManager& cm, CustomerManager& custm, CheckoutProcessor& cp, Utilities& u)
-        : counterManager(cm), customerManager(custm), checkoutProcessor(cp), util(u) {}
+        : counterManager(cm), customerManager(custm), checkoutProcessor(cp), util(u),
+          switchModeEnabled(false), switchThreshold(5), numCountersDist(0), distanceMatrix(nullptr) {}
+
+    // Destructor to free dynamic distance matrix memory
+    ~CheckoutScheduler() {
+        FreeDistanceMatrix();
+    }
 
     // Priority Equation: earlier check-in time & fewer items = higher priority
     int CalculateExpressPriority(Customer* c) const {
@@ -141,6 +193,68 @@ public:
         }
     }
 
+    // ====== Bonus 3: Load Distance Matrix (call only in Switch mode) ======
+    void SetDistanceMatrix(int n, int** matrix, int threshold = 5) {
+        FreeDistanceMatrix();
+        numCountersDist = n;
+        switchThreshold = threshold;
+        switchModeEnabled = (n > 0 && matrix != nullptr);
+
+        if (!switchModeEnabled) return;
+
+        distanceMatrix = new int*[n];
+        for (int i = 0; i < n; i++) {
+            distanceMatrix[i] = new int[n];
+            for (int j = 0; j < n; j++) {
+                distanceMatrix[i][j] = matrix[i][j];
+            }
+        }
+    }
+
+    // ====== Bonus 3: Smart Lane Switching ======
+    // Moves waiting Regular customers who exceeded switchThreshold to nearest free counter
+    void TrySmartLaneSwitch(int t) {
+        if (!switchModeEnabled || distanceMatrix == nullptr) return;
+
+        int totalCounters = counterManager.GetTotalCounters();
+        for (int i = 0; i < totalCounters; i++) {
+            Counter* regCnt = counterManager.GetCounter(i);
+            if (regCnt == nullptr || regCnt->GetType() != Counter::Reg || !regCnt->HasWaiting()) continue;
+
+            LinkedQueue<Customer*>& q = regCnt->GetQueue();
+            int qSize = q.getSize();
+            DynamicArray<Customer*> candidates;
+
+            // Rotate queue to inspect waiting customers without losing FIFO order
+            for (int k = 0; k < qSize; k++) {
+                Customer* c = nullptr;
+                q.dequeue(c);
+                if (c != nullptr) {
+                    q.enqueue(c);
+                    if ((t - c->GetCheckInTime()) > switchThreshold) {
+                        candidates.pushBack(c);
+                    }
+                }
+            }
+
+            // Try to switch each eligible customer to the nearest free counter
+            for (int j = 0; j < candidates.getSize(); j++) {
+                Customer* c = candidates[j];
+                Counter* targetCnt = FindNearestAvailableCounter(regCnt);
+                if (targetCnt == nullptr) break; // No free counter available right now
+
+                if (regCnt->RemoveCustomer(c)) {
+                    int walkTime = distanceMatrix[regCnt->GetNumber() - 1][targetCnt->GetNumber() - 1];
+                    c->SetQueueCounterNumber(targetCnt->GetNumber());
+
+                    // Start service at (t + walkTime) so WT includes walking time:
+                    // WT = (t + walkTime) - CT,  FT = CT + WT + ST
+                    checkoutProcessor.StartService(targetCnt, c, t + walkTime);
+                }
+            }
+        }
+    }
+
     // Step 5 called by SimulationEngine.h: assign free counters (Express customers first)
     void AssignCounters(int t) {
         int totalCounters = counterManager.GetTotalCounters();
@@ -186,4 +300,3 @@ public:
         return false;
     }
 };
-   
