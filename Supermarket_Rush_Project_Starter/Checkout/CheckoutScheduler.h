@@ -12,16 +12,14 @@ using namespace std;
 class CheckoutScheduler {
 private:
     CounterManager& counterManager;
-    CustomerManager& customerManager;
+	CustomerManager& customerManager;
     CheckoutProcessor& checkoutProcessor;
     Utilities& util;
 
     // ====== START: Norhan's Tasks (Express Priority Queue) ======
     PriorityQueue<Customer*> expressQueue;
-
     // Helper for regular customers waiting when no counter is open yet
     DynamicArray<Customer*> pendingRegular;
-
     // ====== Bonus 3: Smart Lane Switching ======
     bool switchModeEnabled;
     int switchThreshold;     // Waiting time threshold to become switch-eligible
@@ -99,6 +97,7 @@ public:
     ~CheckoutScheduler() {
         FreeDistanceMatrix();
     }
+    const PriorityQueue<Customer*>& GetExpressQueue() const { return expressQueue; }
 
     // Priority Equation: earlier check-in time & fewer items = higher priority
     int CalculateExpressPriority(Customer* c) const {

@@ -42,7 +42,7 @@ public:
     }
 
 private:
-    =
+
     bool readHeader(ifstream& file, Utilities& util, CounterManager& counters) {
         int n;
         if (!(file >> n >> util.PAY >> util.BAG >> util.PE >> util.PS)) {
